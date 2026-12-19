@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVE POKER LAB — ライブポーカー作法チュートリアル</title>
+<meta name="description" content="ライブポーカーの作法を、テーブル疑似体験で学ぶ。NLHEチュートリアル公開中。MIXゲーム順次対応。">
+<style>
+:root{--bg:#0a0a0b;--panel:#141416;--panel2:#1c1c1f;--line:#2a2a2e;--text:#f5f5f4;--muted:#a1a1aa;--red:#e60012;--gold:#c8a45d;--green:#14532d;--green2:#166534;--ok:#22c55e;--ng:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:900;letter-spacing:.08em;font-size:18px}.logo span{color:var(--red)}
+.hd nav{margin-left:auto;display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.hd nav a{text-decoration:none}.hd nav a:hover{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line);background:radial-gradient(900px 400px at 80% -10%,rgba(230,0,18,.22),transparent 60%),radial-gradient(700px 300px at 10% 0%,rgba(200,164,93,.12),transparent 55%)}
+.kicker{color:var(--red);font-weight:800;letter-spacing:.28em;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.08;font-weight:900;margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--muted);max-width:720px;line-height:1.9;font-size:15px}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid var(--line);background:var(--panel2);color:#fff;text-decoration:none;font-weight:700;font-size:14px;cursor:pointer;border-radius:4px}
+.btn.primary{background:var(--red);border-color:var(--red)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#111}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sec{padding:44px 0}
+.sec h2{font-size:24px;font-weight:900;margin-bottom:6px}
+.sec .sub{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.game{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:6px;text-align:left;width:100%;color:var(--text)}
+.game .en{font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.game .ja{font-size:18px;font-weight:800;margin:6px 0 4px}
+.game .d{font-size:12px;color:var(--muted);line-height:1.6;min-height:38px}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-top:10px}
+.badge.play{background:var(--red);color:#fff}
+.badge.soon{background:#27272a;color:#a1a1aa;border:1px solid var(--line)}
+.game.playable{cursor:pointer;border-color:rgba(230,0,18,.55)}
+.game.playable:hover{border-color:var(--red);transform:translateY(-1px)}
+.game:disabled{cursor:not-allowed;opacity:.72}
+/* Tutorial */
+#tutorial{display:none}
+#tutorial.on{display:block}
+.progress{height:8px;background:#27272a;border-radius:999px;overflow:hidden;margin:14px 0 8px}
+.progress i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.stepmeta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.tablebox{background:linear-gradient(180deg,#101812,#0b120c);border:1px solid #23402a;border-radius:10px;padding:18px;margin-top:16px}
+.table{position:relative;height:340px;max-width:820px;margin:0 auto;background:radial-gradient(ellipse at center,#1a6b35 0%,#14532d 58%,#0f3d21 100%);border:10px solid #3f2a1d;border-radius:50%/50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.06),0 20px 40px rgba(0,0,0,.45)}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:78%}
+.pot{display:inline-block;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;margin-bottom:10px}
+.board{display:flex;gap:6px;justify-content:center;min-height:58px}
+.card{width:42px;height:58px;background:#fff;color:#111;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.35);animation:deal .45s ease both}
+.card small{font-size:15px;margin-top:2px}
+.card.red{color:#dc2626}.card.back{background:repeating-linear-gradient(45deg,#991b1b 0 6px,#7f1d1d 6px 12px);border:2px solid #fff;color:transparent}
+.card.empty{background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.35);color:transparent;box-shadow:none}
+@keyframes deal{from{transform:translateY(-14px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.seat{position:absolute;width:104px;text-align:center;transform:translate(-50%,-50%)}
+.seat .avatar{width:44px;height:44px;margin:0 auto;border-radius:50%;background:#27272a;border:2px solid #52525b;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.seat.hero .avatar{background:var(--red);border-color:#fff}
+.seat .name{font-size:11px;margin-top:4px;color:#e4e4e7;font-weight:700;text-shadow:0 1px 3px #000}
+.seat .stack{font-size:11px;color:#fde68a}
+.seat .pos{display:inline-block;font-size:10px;background:#fff;color:#111;border-radius:999px;padding:1px 6px;font-weight:900;margin-top:2px}
+.seat.folded{opacity:.38}.seat.acting .avatar{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,164,93,.35)}
+.seat .bet{font-size:11px;background:rgba(0,0,0,.6);border-radius:999px;padding:2px 7px;display:inline-block;margin-top:2px}
+.hero-hand{margin-top:12px;text-align:center}
+.hero-hand .label{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.hero-cards{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;margin-top:16px}
+.lesson h3{font-size:20px;margin-bottom:8px}
+.lesson .story{color:#d4d4d8;line-height:1.9;font-size:14px;white-space:pre-line}
+.tip{margin-top:14px;background:#1a1408;border:1px solid #57451c;color:#fde68a;padding:12px 14px;border-radius:6px;font-size:13px;line-height:1.8}
+.choices{display:grid;gap:10px;margin-top:18px}
+.choice{min-height:52px;text-align:left;padding:13px 16px;background:var(--panel2);border:1px solid var(--line);color:#fff;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer}
+.choice:hover{border-color:#52525b}
+.choice.correct{border-color:var(--ok);background:rgba(34,197,94,.14)}
+.choice.wrong{border-color:var(--ng);background:rgba(239,68,68,.12)}
+.feedback{display:none;margin-top:16px;padding:14px;border-radius:6px;line-height:1.9;font-size:14px}
+.feedback.show{display:block}
+.feedback.ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.5)}
+.feedback.ng{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.45)}
+.navrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.score{font-weight:800}
+.checklist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;line-height:2;font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:12px;line-height:1.9}
+@media(max-width:640px){.table{height:300px}.seat{width:82px}.seat .avatar{width:36px;height:36px}.card{width:36px;height:50px;font-size:15px}.hd nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="hd"><div class="logo">LIVE POKER <span>LAB</span></div><nav><a href="#games">ゲーム一覧</a><a href="#tutorial" id="navTut">NLHEチュートリアル</a><a href="#about">このサイトについて</a></nav></div></header>
+
+<div class="wrap hero">
+  <div class="kicker">Live Poker Tutorial</div>
+  <h1>初めてのライブを、<br><em>テーブルで体験</em>してから行く。</h1>
+  <p>オンラインではボタン1つで済むことも、ライブでは自分で宣言し、自分で計算し、自分でチップを出す。着席からショーダウンまで、実際のアクションの流れを疑似体験しながら、作法と基本セオリーを身につけるチュートリアルです。</p>
+  <div class="cta"><a class="btn primary" href="#tutorial" onclick="startTutorial();return false;">NLHEチュートリアルを始める</a><a class="btn" href="#games">ゲームを選ぶ</a></div>
+  <p style="margin-top:14px;font-size:12px">まずは NLHE（ノーリミット・ホールデム）のみ playable。他ゲームはメニューだけ先行公開し、順次追加します。</p>
+</div>
+
+<section class="wrap sec" id="games">
+  <h2>学びたいゲームを選ぶ</h2>
+  <p class="sub">WSOPで採用される主要種目を対象にしています。ボタンが「PLAYABLE」のゲームだけチュートリアルを開始できます。</p>
+  <div class="grid" id="gameGrid"></div>
+</section>
+
+<section class="wrap sec" id="tutorial">
+  <h2>NLHE ライブチュートリアル</h2>
+  <p class="sub">9人テーブル、ブラインド 100 / 200、あなたのスタック 20,000 を想定。全8シーン、各シーンで実際に選んで進めます。</p>
+  <div class="stepmeta"><span id="stepLabel"></span><span class="score" id="scoreLabel"></span></div>
+  <div class="progress"><i id="bar"></i></div>
+
+  <div class="tablebox">
+    <div class="table" id="table">
+      <div class="center"><div class="pot" id="potLabel">POT 0</div><div class="board" id="board"></div><div style="font-size:11px;color:#bbf7d0;margin-top:8px" id="streetLabel"></div></div>
+    </div>
+    <div class="hero-hand"><div class="label">YOUR HAND</div><div class="hero-cards" id="heroCards"></div></div>
+  </div>
+
+  <div class="lesson">
+    <h3 id="lessonTitle"></h3>
+    <div class="story" id="lessonStory"></div>
+    <div class="tip" id="lessonTip"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="navrow"><button class="btn primary" id="nextBtn" style="display:none" onclick="nextStep()">次のシーンへ →</button><button class="btn" onclick="restart()">最初からやり直す</button></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="finish" style="display:none">
+  <h2>修了 — テーブルに出る前のチェックリスト</h2>
+  <p class="sub" id="finalScore"></p>
+  <div class="checklist">
+    □ アクションはまず<strong>口で宣言</strong>（Raise / Call / Check / Fold / All-in）<br>
+    □ チップは<strong>少しずつ出さない</strong>（ストリングベット禁止）。出すなら一回で、前に置く<br>
+    □ <strong>ワンチップ・コール</strong>：大きなチップ1枚を黙って出したら、レイズ宣言がなければコール扱い<br>
+    □ 自分のカードは<strong>片手で覗き、もう片方の手やチップでプロテクト</strong>する<br>
+    □ ポットは自分で数える習慣を。分からなければディーラーに「ポットは？」と確認してよい<br>
+    □ ショーダウンでは勝っていると思ったら<strong>すぐ両方開ける</strong>。負けたら静かにマックへ<br>
+    □ 迷ったら止まってディーラーに聞く。それが一番の作法です
+  </div>
+  <div class="cta" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" onclick="restart()">もう一度体験する</button></div>
+</section>
+
+<section class="wrap sec" id="about">
+  <h2>このサイトについて</h2>
+  <p class="sub" style="max-width:760px">NLHEには初心者講習がありますが、PLOやMIXゲームには「ライブでどう振る舞えばいいか」を事前に練習できる場所がほとんどありません。生身の人の前で、何も知らない状態で座るのは勇気が要ります。このサイトは、来店前に流れと作法だけでも疑似体験し、そのハードルを下げるために作っています。</p>
+</section>
+
+<footer><div class="wrap">LIVE POKER LAB — ライブポーカー作法チュートリアル（叩き台 v0.1 / NLHEのみ playable）<br>本サイトは学習用シミュレーションです。各店舗・大会のハウスルールが優先されます。</div></footer>
+
+<script>
+const GAMES=[
+ ["NLHE","No-Limit Hold'em","ノーリミット・ホールデム","最も一般的な形式。まずはここから。",true],
+ ["PLO","Pot-Limit Omaha","ポットリミット・オマハ","4枚配られる。ポット計算がライブの肝。",false],
+ ["PLO8","PLO Hi-Lo 8 or Better","オマハ・ハイロー","スプリットポットとロー判定を体験。",false],
+ ["LIMIT HE","Limit Hold'em","リミット・ホールデム","固定ベット額とレイズ回数の作法。",false],
+ ["STUD","Seven Card Stud","セブンカード・スタッド","アップカードとブリグイン。",false],
+ ["STUD8","Stud Hi-Lo 8","スタッド・ハイロー","ドアカード管理とスプリット。",false],
+ ["RAZZ","Razz","ラズ","一番弱い手が勝つ。逆転する作法。",false],
+ ["2-7 TD","2-7 Lowball Triple Draw","2-7トリプルドロー","ドロー宣言と枚数申告。",false],
+ ["NL 2-7 SD","No-Limit 2-7 Single Draw","NL 2-7シングルドロー","パット／ドローの宣言。",false],
+ ["BADUGI","Badugi","バドゥギ","日本でも人気。4枚の作り直し。",false],
+ ["OMAHA8","Omaha Hi-Lo (Limit)","リミット・オマハ8","リミット形式のハイロー。",false],
+ ["MIX / HORSE","Mixed Games / HORSE","MIXゲーム / HORSE","ゲーム切替時の確認とアンティ。",false],
+];
+const grid=document.getElementById('gameGrid');
+GAMES.forEach(g=>{
+  const b=document.createElement('button');b.className='game'+(g[4]?' playable':'');if(!g[4])b.disabled=true;
+  b.innerHTML=`<div class="en">${g[0]} — ${g[1]}</div><div class="ja">${g[2]}</div><div class="d">${g[3]}</div><span class="badge ${g[4]?'play':'soon'}">${g[4]?'PLAYABLE — 始める':'COMING SOON'}</span>`;
+  if(g[4])b.onclick=startTutorial;grid.appendChild(b);
+});
+
+// seats: angle positions on oval (%)
+const SEATS=[
+ {name:"あなた",pos:"BTN",x:50,y:88,hero:true,stack:"20,000"},
+ {name:"Player 2",pos:"SB",x:18,y:76,stack:"18,400"},
+ {name:"Player 3",pos:"BB",x:8,y:48,stack:"25,100"},
+ {name:"Player 4",pos:"UTG",x:18,y:20,stack:"12,700"},
+ {name:"Player 5",pos:"UTG+1",x:38,y:9,stack:"30,000"},
+ {name:"Player 6",pos:"MP",x:62,y:9,stack:"9,800"},
+ {name:"Player 7",pos:"MP+1",x:82,y:20,stack:"21,300"},
+ {name:"Player 8",pos:"HJ",x:92,y:48,stack:"16,900"},
+ {name:"Player 9",pos:"CO",x:82,y:76,stack:"22,600"},
+];
+function cardHTML(c){
+  if(c==="back")return `<div class="card back">?</div>`;
+  if(!c)return `<div class="card empty">.</div>`;
+  const suit=c.slice(-1),rank=c.slice(0,-1),red=(suit==="♥"||suit==="♦");
+  return `<div class="card ${red?'red':''}"><div>${rank}</div><small>${suit}</small></div>`;
+}
+const STEPS=[
+ {title:"シーン1｜着席とバイイン",street:"着席直後",pot:0,board:[],hero:["back","back"],acting:0,
+  story:"大会／アミューズメントのテーブルに案内されました。ディーラーが「バイインはチップで、テーブルにお金を直接置かないでください」と言っています。\nあなたの前にスタックが届きました。まず何をしますか？",
+  tip:"ライブの基本：現金はテーブルに置かない（スタッフ経由でチップ化）。チップは高い額を手前／奥のルールがある店もあるので、まず積み方を確認。",
+  choices:["チップを額面ごとに並べ直し、総額を声に出して確認する","早く打ちたくて、すぐ次のハンドから無言で参加する","現金をテーブルの真ん中に出して換えてもらう"],
+  answer:0,explain:"正解。まず自分のスタック総額を把握するのが全ての起点です。現金の直接授受は多くのライブ会場で禁止／非推奨。迷ったらディーラーに確認するのが作法です。"},
+ {title:"シーン2｜ブラインドとボタン",street:"プリフロップ前",pot:300,board:[],hero:["back","back"],acting:2,
+  story:"ボタンがあなたのところへ来ました。左隣がSB 100、その次がBB 200を出しています。\nディーラーがカードを配り始めました。あなたが今理解しておくべきことは？",
+  tip:"ボタン＝ディーラーボタン。アクション順はプリフロップはBBの次（UTG）から、ポストフロップはSB側から時計回り。",
+  choices:["ボタンは最後にアクションできる有利なポジションだと理解する","ボタンは最初にアクションする不利な席だと理解する","ボタンはブラインドを免除される席だと理解する"],
+  answer:0,explain:"正解。BTNはポストフロップで常に最後に動ける最有利ポジション。だからBTNでは広くレイズし、スチールを狙うのが基本セオリーになります。"},
+ {title:"シーン3｜カードの守り方",street:"プリフロップ",pot:300,board:[],hero:["A♠","K♠"],acting:0,
+  story:"あなたの手元に2枚配られました。A♠ K♠、強い手です。\n隣のプレイヤーが覗き込む気配があります。ライブならではの正しい守り方は？",
+  tip:"オンラインと違い、カードは物理的に見られる／飛ばされる／マックと混ざる危険があります。",
+  choices:["片手で少しだけめくって確認し、チップを上に置いてプロテクトする","両手で高く持ち上げてしっかり確認する","テーブルの中央寄りに広げて置く"],
+  answer:0,explain:"正解。カードは低く・片手で覗き、確認したらチップやカードプロテクターを上に置く。これをしないと、ディーラーが誤ってマックしたり、他人のフォールドと混ざる事故が起きます。"},
+ {title:"シーン4｜宣言とストリングベット",street:"プリフロップ — あなたのアクション",pot:300,board:[],hero:["A♠","K♠"],acting:0,
+  story:"UTGからCOまで全員フォールド。ボタン（あなた）に回ってきました。AKスーテッド、レイズしたい。\nチップを何回かに分けて、少しずつ前に出していくのは…？",
+  tip:"ストリングベット禁止：チップを複数回に分けて出すと、最初に出した分だけが有効になり、レイズが認められないことがあります。",
+  choices:["まず「レイズ、600」と口で宣言してから、チップを一回で出す","無言で100ずつ6回に分けて出す","黙って5,000チップ1枚だけを出す"],
+  answer:0,explain:"正解は「先に宣言」。口頭宣言が最優先で拘束力を持ちます。なお黙って大きなチップ1枚を出すと『ワンチップ・コール』ルールで、レイズではなくコール扱いになる点もライブ特有です。"},
+ {title:"シーン5｜ポットを自分で数える",street:"プリフロップ終了時点",pot:1100,board:[],hero:["A♠","K♠"],acting:1,
+  story:"あなたが600にレイズ。SBはフォールド、BBがコールしました。\nさて、現在のポットはいくらでしょう？ ライブでは画面表示がありません。\n内訳：SB 100（フォールド分もポットに残る）＋ BB 600 ＋ あなた 600 …ではありません。よく数えてください。",
+  tip:"ポット計算の型：ブラインド＋全員の投入額の合計。フォールドした人のチップもポットに残ります。",
+  choices:["1,300","1,200","1,800"],
+  answer:0,explain:"正解は1,300。SB100 + BB600（200から追加400で600に揃える）+ あなた600 = 1,300。フロップでポットの何割を打つかは、この数字が起点になります。分からなければディーラーに「ポットは？」と聞いてOKです。"},
+ {title:"シーン6｜フロップ — ベットの出し方",street:"フロップ",pot:1300,board:["Q♠","J♦","4♠"],hero:["A♠","K♠"],acting:0,
+  story:"フロップは Q♠ J♦ 4♠。あなたはナッツフラッシュドロー＋ガットショット＋オーバーカード2枚、かなり強いドローです。BBがチェック。\nベットするなら、ライブでの正しい手順は？",
+  tip:"セオリー：このドローは当たれば最強級。ポットの約半分〜2/3のベットで、フォールドエクイティと当たった時の取り分の両方を狙えます。",
+  choices:["「ベット、800」と宣言し、チップを一回でラインの向こうへ出す","チップを掴んでテーブルを叩き、額は後から言う","相手の反応を見ながら少しずつチップを足していく"],
+  answer:0,explain:"正解。宣言→一回で出す、が鉄則。テーブルを叩く行為はチェックと誤解される場合があります。額を後付け／継ぎ足しはアングル（不正な駆け引き）と取られかねません。"},
+ {title:"シーン7｜ターン — 相手のオールイン",street:"ターン",pot:2900,board:["Q♠","J♦","4♠","2♥"],hero:["A♠","K♠"],acting:0,
+  story:"BBが800をコール。ターンは 2♥、ドローは外れました。BBがチェック、あなたが1,000ベットすると、BBが「オールイン」と宣言して全チップを前に出しました。残り約6,000。\nここでやってはいけないことは？",
+  tip:"相手のアクションが確定する前に自分のカードを触る／開ける／捨てるのは厳禁。コールする額（相手の総額−あなたの既投入分）をディーラーに確認できます。",
+  choices:["即座にカードを裏向きで前に放り投げて降りる（宣言なし）","まず止まって、コールに必要な正確な額をディーラーに確認する","自分のカードを表向きに開けて相手に見せてから考える"],
+  answer:1,explain:"正解は「止まって確認」。フォールドなら『フォールド』と宣言するかカードを前に出すのが正式。考える時間は取ってよい場面です。カードを先に開けるとハンドが無効になるルールもあります。なおこのドローはターンではコール額次第で判断が分かれます。"},
+ {title:"シーン8｜ショーダウンとマック",street:"リバー／ショーダウン",pot:2900,board:["Q♠","J♦","4♠","2♥","K♦"],hero:["A♠","K♠"],acting:0,
+  story:"別ハンド想定：リバーで K♦ が落ち、あなたのトップペア・トップキッカーが完成。相手がベット、あなたがコールし、相手が「ワンペア」と言って K♥ 9♣ を開けました。\nあなたの正しいショーダウン作法は？",
+  tip:"ショーダウンは『言ったもの勝ち』ではありません。勝っている手は両枚をすぐ開けるのが作法で、相手に余計な情報を与えない／誤解させない配慮にもなります。",
+  choices:["両枚をすぐ表向きに開けて見せる","勝ちを確信するまで1枚ずつゆっくり開ける","相手がマックするまで自分の手は伏せたまま待つ"],
+  answer:0,explain:"正解。勝ち手は速やかに両枚オープン。負けた側は静かに裏向きでマックへ。スローロール（勝ち手をじらして開ける）は最も嫌われる行為の一つです。これで1ハンドの流れは完了です。"},
+];
+let idx=0,score=0,answered=false;
+const table=document.getElementById('table');
+SEATS.forEach((s,i)=>{const d=document.createElement('div');d.className='seat'+(s.hero?' hero':'');d.id='seat'+i;d.style.left=s.x+'%';d.style.top=s.y+'%';d.innerHTML=`<div class="avatar">${s.hero?'YOU':i+1}</div><div class="name">${s.name}</div><div class="stack">${s.stack}</div><div><span class="pos">${s.pos}</span></div><div class="bet" style="display:none"></div>`;table.appendChild(d);});
+function render(){
+  const st=STEPS[idx];answered=false;
+  document.getElementById('stepLabel').textContent=`シーン ${idx+1} / ${STEPS.length}`;
+  document.getElementById('scoreLabel').textContent=`正解 ${score} / ${STEPS.length}`;
+  document.getElementById('bar').style.width=((idx)/STEPS.length*100)+'%';
+  document.getElementById('potLabel').textContent='POT '+st.pot.toLocaleString();
+  document.getElementById('streetLabel').textContent=st.street;
+  document.getElementById('board').innerHTML=(st.board.length?st.board:[null,null,null,null,null]).map(c=>cardHTML(c)).join('');
+  document.getElementById('heroCards').innerHTML=st.hero.map(c=>cardHTML(c)).join('');
+  document.getElementById('lessonTitle').textContent=st.title;
+  document.getElementById('lessonStory').textContent=st.story;
+  document.getElementById('lessonTip').textContent='💡 '+st.tip;
+  document.querySelectorAll('.seat').forEach((el,i)=>{el.classList.toggle('acting',i===st.acting);el.classList.remove('folded')});
+  const ch=document.getElementById('choices');ch.innerHTML='';
+  st.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=['A. ','B. ','C. '][i]+c;b.onclick=()=>choose(i,b);ch.appendChild(b);});
+  const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function choose(i,btn){
+  if(answered)return;answered=true;const st=STEPS[idx];const ok=i===st.answer;if(ok)score++;
+  document.querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;if(j===st.answer)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});
+  const fb=document.getElementById('feedback');fb.className='feedback show '+(ok?'ok':'ng');fb.textContent=(ok?'⭕ 正解。 ':'❌ ここは注意。 ')+st.explain;
+  document.getElementById('scoreLabel').textContent=`正解 ${score} / ${STEPS.length}`;
+  const nb=document.getElementById('nextBtn');nb.style.display='inline-flex';nb.textContent=idx===STEPS.length-1?'結果を見る →':'次のシーンへ →';
+}
+function nextStep(){if(idx<STEPS.length-1){idx++;render();document.getElementById('tutorial').scrollIntoView({behavior:'smooth'})}else{document.getElementById('bar').style.width='100%';const f=document.getElementById('finish');f.style.display='block';document.getElementById('finalScore').textContent=`あなたの結果：${score} / ${STEPS.length} 正解。${score===STEPS.length?'全問正解。作法はもう怖くありません。':score>=6?'基礎は十分。間違えたシーンだけもう一度どうぞ。':'大丈夫、ここで間違えるためのサイトです。もう一周するとかなり変わります。'}`;f.scrollIntoView({behavior:'smooth'})}}
+function restart(){idx=0;score=0;document.getElementById('finish').style.display='none';startTutorial()}
+function startTutorial(){document.getElementById('tutorial').classList.add('on');render();document.getElementById('tutorial').scrollIntoView({behavior:'smooth'})}
+</script>
+</body>
+</html>
